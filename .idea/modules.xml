@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/albaLab.iml" filepath="$PROJECT_DIR$/.idea/albaLab.iml" />
+      <module fileurl="file://$PROJECT_DIR$/albaLab/albaLab.iml" filepath="$PROJECT_DIR$/albaLab/albaLab.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/microservicioCorpaliv.iml" filepath="$PROJECT_DIR$/.idea/microservicioCorpaliv.iml" />
     </modules>
   </component>
 </project>
