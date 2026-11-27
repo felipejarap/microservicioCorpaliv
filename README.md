@@ -1,40 +1,30 @@
-# AlbaLab API — Microservicio Backend (Spring Boot + MySQL)
+# Microservicio Backend - AppCORPALIV (Grupo 11)
 
-Microservicio REST desarrollado en **Java y Spring Boot** que provee la persistencia en base de datos relacional (**MySQL**) y la gestión de mensajes de contacto para la aplicación móvil Android **AppCorpaliv** (Proyecto de Inclusión Laboral).
+Servicio REST desarrollado en Java con Spring Boot para la gestión CRUD de contactos y atenciones de la aplicación móvil **AppCORPALIV**.
 
----
+## 1. Integrantes
+- **FELIPE ESTEBAN JARA PIZARRO**
+- **MARIA ALEJANDRA RUIZ PIMENTE**
 
-## Arquitectura y Stack Tecnológico
+## 2. Tecnologías Utilizadas
+- **Java / Spring Boot** (Spring Web, Spring Data JPA)
+- **Base de Datos:** MySQL / H2
+- **Puerto por defecto:** `8080`
 
-* **Framework:** Spring Boot (Spring Web, Spring Data JPA)
-* **Base de Datos:** MySQL (`albalab_db`)
-* **Migraciones de Esquema:** Flyway (`spring.flyway.enabled=true`)
-* **Serialización:** Jackson (JSON)
-* **Puerto por defecto:** `8080`
+## 3. Endpoints Disponibles
+- **Base URL local:** `http://localhost:8080`
+- **Base URL desde Emulador Android:** `http://10.0.2.2:8080`
 
----
+| Método | Endpoint | Descripción |
+| :--- | :--- | :--- |
+| `GET` | `/api/contactos` | Lista todos los contactos registrados |
+| `GET` | `/api/contactos/{id}` | Obtiene el detalle de un contacto por su ID |
+| `POST` | `/api/contactos` | Crea un nuevo contacto |
+| `PUT` | `/api/contactos/{id}` | Actualiza los datos de un contacto existente |
+| `DELETE` | `/api/contactos/{id}` | Elimina un contacto por su ID |
 
-## Requisitos Previos
-
-1. **JDK 17** o superior instalado.
-2. **MySQL Server** activo en `localhost:3306` (XAMPP, Laragon o servicio local).
-3. **Maven** (o wrapper `./mvnw` incluido en el proyecto).
-
----
-
-## Configuración de Base de Datos y Entorno
-
-El archivo `src/main/resources/application.properties` viene preconfigurado para crear automáticamente la base de datos `albalab_db` y ejecutar las migraciones de Flyway al iniciar:
-
-```properties
-spring.application.name=albaLab
-server.port=8080
-server.address=0.0.0.0
-
-spring.datasource.url=jdbc:mysql://localhost:3306/albalab_db?createDatabaseIfNotExist=true&serverTimezone=UTC
-spring.datasource.username=root
-spring.datasource.password=
-spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
-
-spring.jpa.hibernate.ddl-auto=update
-spring.flyway.enabled=true
+## 4. Pasos para Ejecutar el Microservicio
+1. Clonar el repositorio e importar el proyecto Maven/Gradle en IntelliJ IDEA o VS Code.
+2. Verificar la configuración de conexión a la base de datos en `src/main/resources/application.properties`.
+3. Ejecutar la clase principal de Spring Boot (`*Application.java`) y confirmar en consola que el servidor inició en el puerto `8080`.
+4. (Opcional para pruebas en dispositivo físico Android por USB): Ejecutar `adb reverse tcp:8080 tcp:8080`.
